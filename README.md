@@ -13,22 +13,40 @@ Fetch LLM responses across multiple providers as an async iterable.
 
 ## Installation
 
+Add this to your script:
+
+```js
+import { asyncLLM } from "asyncllm";
+```
+
+To use via CDN, add this to your HTML file:
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "asyncllm": "https://cdn.jsdelivr.net/npm/asyncllm@1"
+    }
+  }
+</script>
+```
+
 To use locally, install via `npm`:
 
 ```bash
 npm install asyncllm
 ```
 
-... and add this to your script:
+... and add this to your HTML file:
 
-```js
-import { asyncLLM } from "./node_modules/asyncllm/dist/asyncllm.js";
-```
-
-To use via CDN, add this to your script:
-
-```js
-import { asyncLLM } from "https://cdn.jsdelivr.net/npm/asyncllm@1";
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "asyncllm": "./node_modules/asyncllm/dist/asyncllm.js"
+    }
+  }
+</script>
 ```
 
 ## Usage
