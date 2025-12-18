@@ -1,0 +1,9 @@
+data: {"event_type":"interaction.start","interaction":{"id":"inter_abc","model":"gemini-2.5-flash","object":"interaction","status":"in_progress"}}
+
+data: {"event_type":"content.delta","delta":{"type":"text","text":"Let me check. "},"index":1}
+
+data: {"event_type":"content.delta","delta":{"type":"function_call","id":"call_1","name":"get_weather","arguments":{"location":"Paris"}},"index":2}
+
+data: {"event_type":"interaction.complete","interaction":{"id":"inter_abc","status":"requires_action","usage":{"total_tokens":117}}}
+
+data: [DONE]

@@ -67,6 +67,7 @@ Call `asyncLLM()` just like you would use `fetch` with any LLM provider with str
 - [OpenAI Responses API Streaming](https://platform.openai.com/docs/api-reference/responses-streaming).
 - [Anthropic Streaming](https://docs.anthropic.com/en/api/messages-streaming)
 - [Gemini Streaming](https://ai.google.dev/gemini-api/docs/text-generation?lang=rest#generate-a-text-stream)
+- [Gemini Interactions API Streaming](https://ai.google.dev/gemini-api/docs/interactions)
 
 The result is an async generator that yields objects with `content`, `error`, `tools`, and `message` properties.
 
@@ -262,11 +263,37 @@ for await (const data of asyncLLM(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
+      "x-goog-api-key": apiKey,
     },
     body: JSON.stringify(body),
   },
 )) {
+  console.log(data);
+}
+```
+
+### Gemini Interactions API streaming
+
+Gemini also supports streaming via the [Interactions API](https://ai.google.dev/gemini-api/docs/interactions), which is similar
+to OpenAI's Responses API and supports tools/function calls and server-side state.
+
+```javascript
+import { asyncLLM } from "https://cdn.jsdelivr.net/npm/asyncllm@2";
+
+const body = {
+  model: "gemini-2.5-flash",
+  stream: true,
+  input: "Say exactly: OK",
+};
+
+for await (const data of asyncLLM("https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-goog-api-key": apiKey,
+  },
+  body: JSON.stringify(body),
+})) {
   console.log(data);
 }
 ```
@@ -305,7 +332,7 @@ for await (const { tools } of asyncLLM("https://api.openai.com/v1/chat/completio
 }
 ```
 
-`tools` is an array of objects with `name`, `id` (for Anthropic and OpenAI, not Gemini), and `args` properties. It streams like this:
+`tools` is an array of objects with `name`, `id` (for OpenAI/Anthropic, and Gemini Interactions), and `args` properties. It streams like this:
 
 ```json
 [{"name":"get_delivery_date","id":"call_F8YHCjnzrrTjfE4YSSpVW2Bc","args":""}]
@@ -456,6 +483,7 @@ git commit . -m"$COMMIT_MSG"; git tag $VERSION; git push --follow-tags
 
 ## Release notes
 
+- [2.4.0](https://npmjs.com/package/asyncllm/v/2.4.0): 18 Dec 2025: Added Gemini Interactions API streaming support (text, tools, completion metadata)
 - [2.3.1](https://npmjs.com/package/asyncllm/v/2.3.1): 31 Jul 2025: Standardized package.json & README.md, renamed index.js to asyncllm.js
 - [2.2.0](https://npmjs.com/package/asyncllm/v/2.2.0): 23 Apr 2025. Added [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses-streaming)
 - [2.1.2](https://npmjs.com/package/asyncllm/v/2.1.2): 25 Dec 2024. Update repo links

@@ -115,6 +115,36 @@ const providers = {
           ? [{ args: m.delta }]
           : [],
   }),
+  // Gemini Interactions API (streaming, /v1beta/interactions?alt=sse)
+  geminiInteractions: (m) => {
+    if (typeof m?.event_type !== "string") return { content: undefined, tools: [] };
+
+    if (m.event_type === "content.delta" && m.delta?.type === "text") {
+      return { content: m.delta?.text ?? "", tools: [] };
+    }
+
+    if (m.event_type === "content.delta" && m.delta?.type === "function_call") {
+      return {
+        content: undefined,
+        tools: [
+          {
+            id: m.delta?.id,
+            name: m.delta?.name,
+            args: JSON.stringify(m.delta?.arguments ?? {}),
+          },
+        ],
+      };
+    }
+
+    // Don't treat thought signatures as user-visible content.
+    if (m.event_type === "content.delta" && m.delta?.type === "thought_signature")
+      return { content: undefined, tools: [] };
+
+    // Ensure we yield the completion event so callers can access usage/status metadata.
+    if (m.event_type === "interaction.complete") return { content: "", tools: [] };
+
+    return { content: undefined, tools: [] };
+  },
   anthropic: (m) => ({
     content: m.delta?.text,
     tools: !isEmpty(m.content_block?.name)

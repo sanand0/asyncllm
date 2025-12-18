@@ -1,0 +1,11 @@
+data: {"event_type":"interaction.start","interaction":{"id":"inter_123","model":"gemini-2.5-flash","object":"interaction","status":"in_progress"}}
+
+data: {"event_type":"content.delta","delta":{"type":"thought_signature","signature":"sig_abc"},"index":0}
+
+data: {"event_type":"content.delta","delta":{"type":"text","text":"Quantum "},"index":1}
+
+data: {"event_type":"content.delta","delta":{"type":"text","text":"entanglement."},"index":1}
+
+data: {"event_type":"interaction.complete","interaction":{"id":"inter_123","status":"completed","usage":{"total_tokens":42}}}
+
+data: [DONE]
